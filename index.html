@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Äkta eller AI? – avslöja det falska</title>
+  <meta name="description" content="Källkritik för åk 7–9: läs i sidled, hitta AI-tecken, avslöja lurande diagram och deepfakes, och bestäm om du ska dela.">
+  <meta name="skolappar:version" content="1.0.0">
+  <meta name="skolappar:updated" content="2026-12-04">
+  <meta name="theme-color" content="#253a5e">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="app.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script></head>
+<body>
+  <main id="app" class="app">
+    <!-- Top left is Kotten's (Skolappar's home button): the bar starts to the right of it (style.css, .bar) -->
+    <header class="bar">
+      <button class="back" id="back" type="button" hidden aria-label="Tillbaka till stationerna">‹ Stationer</button>
+      <span class="score" id="score" aria-live="polite">⭐ 0</span>
+      <button class="icon" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <section class="screen" id="home">
+      <h1>Äkta eller AI?</h1>
+      <p class="lead">Bilder, röster och siffror går att fejka. Lär dig metoden som avslöjar det – den fungerar även när ögonen inte räcker.</p>
+      <div class="stations">
+        <button class="station" data-go="sidled" type="button"><span class="emoji" aria-hidden="true">🔎</span><b>Läs i sidled</b><small>vem ligger bakom? Kolla på andra ställen först</small><i id="star-sidled"></i></button>
+        <button class="station" data-go="tecken" type="button"><span class="emoji" aria-hidden="true">🖼️</span><b>AI-tecken</b><small>hitta felen i bilden – och se var ögonen inte räcker</small><i id="star-tecken"></i></button>
+        <button class="station" data-go="grafen" type="button"><span class="emoji" aria-hidden="true">📊</span><b>Grafen som lurar</b><small>axlar, urval och procent som vilseleder</small><i id="star-grafen"></i></button>
+        <button class="station" data-go="deepfake" type="button"><span class="emoji" aria-hidden="true">🎙️</span><b>Deepfake-larmet</b><small>falska röster och klipp – vad gör du?</small><i id="star-deepfake"></i></button>
+        <button class="station" data-go="dela" type="button"><span class="emoji" aria-hidden="true">📤</span><b>Dela eller inte?</b><small>se vart det du delar tar vägen</small><i id="star-dela"></i></button>
+        <button class="station final" data-go="koll" type="button"><span class="emoji" aria-hidden="true">✅</span><b>Din källkoll</b><small>slutprov med allt – och din profil</small><i id="star-koll"></i></button>
+      </div>
+      <div class="row"><button class="ghost" data-go="info" type="button">För läraren</button></div>
+      <p class="fine">Gratis, utan konto och utan reklam. Ingenting om dig lämnar enheten. Alla konton, sajter, orter och personer i appen är påhittade.</p>
+    </section>
+
+    <!-- Every station has the same shell: a title with a counter, progress dots, the stage, feedback and a Next button -->
+    <section class="screen" id="sidled" hidden>
+      <h2>Läs i sidled <span class="count" id="sidled-count"></span></h2>
+      <div class="prog" id="sidled-prog" role="img"></div>
+      <div class="stagewrap" id="sidled-stage"></div>
+      <div class="feedback" id="sidled-fb" aria-live="polite"></div>
+      <button class="primary next" id="sidled-next" type="button" hidden>Nästa</button>
+    </section>
+
+    <section class="screen" id="tecken" hidden>
+      <h2>AI-tecken <span class="count" id="tecken-count"></span></h2>
+      <div class="prog" id="tecken-prog" role="img"></div>
+      <div class="stagewrap" id="tecken-stage"></div>
+      <div class="feedback" id="tecken-fb" aria-live="polite"></div>
+      <button class="primary next" id="tecken-next" type="button" hidden>Nästa</button>
+    </section>
+
+    <section class="screen" id="grafen" hidden>
+      <h2>Grafen som lurar <span class="count" id="grafen-count"></span></h2>
+      <div class="prog" id="grafen-prog" role="img"></div>
+      <div class="stagewrap" id="grafen-stage"></div>
+      <div class="feedback" id="grafen-fb" aria-live="polite"></div>
+      <button class="primary next" id="grafen-next" type="button" hidden>Nästa</button>
+    </section>
+
+    <section class="screen" id="deepfake" hidden>
+      <h2>Deepfake-larmet <span class="count" id="deepfake-count"></span></h2>
+      <div class="prog" id="deepfake-prog" role="img"></div>
+      <div class="stagewrap" id="deepfake-stage"></div>
+      <div class="feedback" id="deepfake-fb" aria-live="polite"></div>
+      <button class="primary next" id="deepfake-next" type="button" hidden>Nästa</button>
+    </section>
+
+    <section class="screen" id="dela" hidden>
+      <h2>Dela eller inte? <span class="count" id="dela-count"></span></h2>
+      <div class="prog" id="dela-prog" role="img"></div>
+      <div class="stagewrap" id="dela-stage"></div>
+      <div class="feedback" id="dela-fb" aria-live="polite"></div>
+      <button class="primary next" id="dela-next" type="button" hidden>Nästa</button>
+    </section>
+
+    <section class="screen" id="koll" hidden>
+      <h2>Din källkoll <span class="count" id="koll-count"></span></h2>
+      <div class="prog" id="koll-prog" role="img"></div>
+      <div class="stagewrap" id="koll-stage"></div>
+      <div class="feedback" id="koll-fb" aria-live="polite"></div>
+      <button class="primary next" id="koll-next" type="button" hidden>Nästa</button>
+    </section>
+
+    <section class="screen" id="info" hidden>
+      <h2>För läraren</h2>
+      <p class="lead">Äkta eller AI? tränar källkritik i en tid då bild, röst och video går att skapa med AI. Fokus ligger på <b>metod</b> – vem står bakom, vad säger andra, var kommer det ifrån – eftersom synliga AI-fel blir allt ovanligare.</p>
+      <h3>Det här tränar appen (Lgr22)</h3>
+      <ul class="ids">
+        <li><b>SV.7-9.5.3</b> Hur man sovrar i en stor informationsmängd och prövar källors tillförlitlighet med ett källkritiskt förhållningssätt.</li>
+        <li><b>SV.7-9.3.6</b> Texter i digitala miljöer samt andra texter som kombinerar ord, bild och ljud. Språkliga och dramaturgiska komponenter samt hur uttrycken kan samspela med varandra, till exempel i filmiskt berättande, teaterföreställningar och webbtexter.</li>
+        <li><b>SH.7-9.6.2</b> Kritisk granskning av information, ståndpunkter och argument som rör samhällsfrågor i såväl digitala medier som i andra typer av källor.</li>
+        <li><b>SH.7-9.5.1</b> Hur media produceras, distribueras och konsumeras samt vilka möjligheter och svårigheter det kan innebära för mediernas roll i ett demokratiskt samhälle.</li>
+      </ul>
+      <h3>Så kan du använda den i en lektion</h3>
+      <ol class="ids">
+        <li>Visa ”Läs i sidled” på storskärm och gör första fallet tillsammans: låt klassen rösta på magkänslan innan ni öppnar flikarna.</li>
+        <li>Eleverna kör en station var i par (10–15 minuter) och jämför sina resultat och förklaringar.</li>
+        <li>Avsluta med ”Din källkoll” och diskutera: när räcker ögonen – och när måste man kolla källan?</li>
+      </ol>
+      <h3>Att diskutera</h3>
+      <ul class="ids">
+        <li>Varför är en AI-detektor inte ett bevis? Vad kan den ändå vara bra för?</li>
+        <li>Vem bär ansvaret när något falskt sprids – den som gör det, plattformen eller den som delar?</li>
+        <li>Är det okej att dela en rolig AI-bild om man skriver att den är AI? När blir det fel?</li>
+      </ul>
+      <p class="fine strong">Mer läsning (öppnas i ny flik): <a href="https://internetstiftelsen.se" target="_blank" rel="noopener">internetstiftelsen.se</a> · <a href="https://polisen.se" target="_blank" rel="noopener">polisen.se</a> (bedrägerier) · <a href="https://www.umo.se" target="_blank" rel="noopener">umo.se</a> (när någon sprider bilder på dig).</p>
+      <p class="fine">Allt i appen är påhittat: konton, sajter, orter, personer och siffror. Inget sparas utom stjärnorna, och bara på den här enheten.</p>
+    </section>
+  </main>
+  <script src="core.js"></script>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
